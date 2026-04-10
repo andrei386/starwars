@@ -7,6 +7,54 @@ body {
   background: #000;
 }
 
+body {
+  width: 100%;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: black;
+}
+
+/* Fundo fixo */
+.stars,
+.twinkling {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Estrelas pequenas */
+.stars {
+  background: black url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+  z-index: -3;
+}
+
+/* Camada que pisca e se move */
+.twinkling {
+  background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+  animation: twinkle 8s linear infinite;
+  opacity: 0.8;
+  z-index: -2;
+}
+
+@keyframes twinkle {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-100px, -100px);
+    opacity: 0.4;
+  }
+}
+
 .fade {
   position: relative;
   width: 100%;
@@ -28,7 +76,11 @@ body {
   letter-spacing: 6px;
   line-height: 150%;
   text-align: justify;
+  position: relative;
+  z-index: 2;
 }
+
+
 
 .crawl {
   position: relative;
